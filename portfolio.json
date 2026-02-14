@@ -1,0 +1,12 @@
+
+[
+    {"ticker": "CRWV", "shares": 60, "entry_price": 104, "entry_date": "2024-12-01"},
+    {"ticker": "IREN", "shares": 100, "entry_price": 42.70, "entry_date": "2024-12-01"},
+    {"ticker": "MP", "shares": 50, "entry_price": 61.28, "entry_date": "2024-12-01"},
+    {"ticker": "NVDA", "shares": 47, "entry_price": 103.37, "entry_date": "2024-12-01"},
+    {"ticker": "UUUU", "shares": 100, "entry_price": 22.86, "entry_date": "2024-12-01"},
+    {"ticker": "AMD", "shares": 10, "entry_price": 81.78, "entry_date": "2024-12-01"},
+    {"ticker": "AMZN", "shares": 10, "entry_price": 188.37, "entry_date": "2024-12-01"},
+    {"ticker": "GOOG", "shares": 10, "entry_price": 149.37, "entry_date": "2024-12-01"},
+    {"ticker": "MSFT", "shares": 30, "entry_price": 426.76, "entry_date": "2024-12-01"}
+]
