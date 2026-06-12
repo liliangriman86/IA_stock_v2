@@ -6,7 +6,7 @@ import {
   Zap, Code2, Cpu, ExternalLink, Briefcase
 } from 'lucide-react';
 import { generateMarketData } from './services/dataService';
-import { fetchComprehensiveAnalysis, askAgent } from './services/geminiService';
+import { fetchComprehensiveAnalysis, askAgent, fetchMarketData } from './services/geminiService';
 import { PriceData, Message, PredictionResult, BacktestResult, TradingSignal, MarketContext, SentimentAnalysis } from './types';
 import TradingChart from './components/TradingChart';
 import MetricsGrid from './components/MetricsGrid';
@@ -82,7 +82,14 @@ const App: React.FC = () => {
       setSentiment(analysis.sentiment);
       setPrediction(analysis.prediction);
       
-      const data = generateMarketData(symbol, 180, analysis.price > 0 ? analysis.price : undefined);
+      let realHistory: PriceData[] | undefined;
+      try {
+        realHistory = await fetchMarketData(symbol, 180);
+      } catch (historyErr) {
+        console.warn(`Failed to retrieve real-time history for ${symbol}, applying fallback walk mechanics.`, historyErr);
+      }
+      
+      const data = generateMarketData(symbol, 180, analysis.price > 0 ? analysis.price : undefined, realHistory);
       setMarketData(data);
       
       // Calculate realistic backtest based on generated signals

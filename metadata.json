@@ -1,5 +1,6 @@
 {
   "name": "QuantAlpha AI Stock Terminal V2",
   "description": "An institutional-grade quantitative trading dashboard featuring ML-driven price predictions, technical indicators, backtesting modules, and automated market sentiment discovery powered by Gemini 3 Flash.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

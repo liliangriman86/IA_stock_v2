@@ -2,6 +2,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Briefcase, Database, RefreshCw, AlertCircle, Loader2, Target, BrainCircuit, Activity, LineChart, MessageSquare, Info, Cpu, ShieldAlert, Crosshair, ShieldCheck, Layers, TrendingUp } from 'lucide-react';
 import { fetchComprehensiveAnalysis, fetchPositionRecommendation } from '../services/geminiService';
+import { tickersConfig } from '../services/dataService';
 
 interface PortfolioItem {
   ticker: string;
@@ -31,11 +32,15 @@ const PortfolioModule: React.FC = () => {
       if (!response.ok) throw new Error('Could not load portfolio.json');
       const data: PortfolioItem[] = await response.json();
       
-      setPortfolio(data);
+      const initializedData = data.map(item => ({
+        ...item,
+        current_price: tickersConfig[item.ticker]?.start || item.entry_price
+      }));
+      setPortfolio(initializedData);
       setIsLoading(false);
       setIsSyncing(true);
       
-      for (const item of data) {
+      for (const item of initializedData) {
         try {
           const analysis = await fetchComprehensiveAnalysis(item.ticker);
           setPortfolio(prev => prev.map(p => 

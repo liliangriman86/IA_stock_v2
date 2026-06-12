@@ -5,6 +5,7 @@ import {
   Line, 
   Area, 
   Bar, 
+  Cell, 
   XAxis, 
   YAxis, 
   CartesianGrid, 
@@ -128,7 +129,7 @@ const TradingChart: React.FC<TradingChartProps> = ({ data, ticker }) => {
             <Tooltip content={<CustomMACDTooltip />} />
             <Bar dataKey="macdHist">
               {data.map((entry, index) => (
-                <rect key={`cell-${index}`} fill={(entry.macdHist || 0) > 0 ? '#22c55e' : '#ef4444'} opacity={0.4} />
+                <Cell key={`cell-${index}`} fill={(entry.macdHist || 0) > 0 ? '#22c55e' : '#ef4444'} opacity={0.4} />
               ))}
             </Bar>
             <Line type="monotone" dataKey="macd" stroke="#3b82f6" strokeWidth={1.5} dot={false} />
